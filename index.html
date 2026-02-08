@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Torri My Valentine 💖</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* ================= BACKGROUND PHOTOS ================= */
+    .bg-photos {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-photos img {
+      position: absolute;
+      width: 180px;
+      height: 235px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      opacity: 0;
+      animation: showPhoto 0.8s ease forwards;
+    }
+
+    /* === Corner photos === */
+    .pos1 { top: 14%; left: 16%; }
+    .pos2 { top: 14%; right: 16%; }
+    .pos3 { bottom: 14%; right: 16%; }
+    .pos4 { bottom: 14%; left: 16%; }
+
+    /* === Bottom center (P5) === */
+    .bg-photos img.pos5 {
+      width: 322px !important;
+      height: 180px !important;
+      object-fit: cover;
+      top: 62%;
+      left: 40.5%;
+      transform: translate(-40%, -40%);
+      z-index: 1;
+    }
+
+    /* === TOP CENTER (P6) === */
+    .bg-photos img.pos6 {
+      width: 200px !important;
+      height: 300px !important;
+      object-fit: cover;
+      top: 2%;
+      left: 44%;
+      transform: translate(-50%, 0);
+      z-index: 1;
+    }
+
+    @keyframes showPhoto {
+      from {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+    }
+
+    /* ================= CARD ================= */
+    .card {
+      background: rgba(0, 0, 0, 0.28);
+      padding: 28px 22px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 360px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 2;
+    }
+
+    .cursive-bold {
+      font-family: "Comic Sans MS", "Brush Script MT", cursive;
+      font-weight: bold;
+    }
+
+    h1 { font-size: 26px; margin-bottom: 10px; }
+    p { font-size: 16px; margin-bottom: 20px; }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    button {
+      font-size: 16px;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yes { background: #2ecc71; color: white; }
+    #no  { background: #e74c3c; color: white; }
+
+    /* ================= HEARTS ================= */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+/* ================= CONFETTI ================= */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      opacity: 0.9;
+      animation: fall linear forwards;
+      z-index: 3;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background photos -->
+  <div class="bg-photos" id="bgPhotos"></div>
+
+  <!-- Card -->
+  <div class="card" id="card">
+    <h1 class="cursive-bold">💖Hey Victoria💖</h1>
+    <h1 class="cursive-bold">✨ Torri ✨</h1>
+    <p>Will you be my Valentine? 🌹</p>
+
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">Yes ❤️</button>
+      <button id="no" onclick="moveNo()">No 😅</button>
+    </div>
+  </div>
+
+<audio id="loveSong" preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+  <script>
+    function moveNo() {
+      const no = document.getElementById("no");
+      no.style.position = "fixed";
+
+      const btnWidth = no.offsetWidth;
+      const btnHeight = no.offsetHeight;
+
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+
+      const innerRadius = 170;
+      const outerRadius = 320;
+
+      const angle = Math.random() * 2 * Math.PI;
+      const radius = innerRadius + Math.random() * (outerRadius - innerRadius);
+
+      let x = centerX + radius * Math.cos(angle) - btnWidth / 2;
+      let y = centerY + radius * Math.sin(angle) - btnHeight / 2;
+
+      x = Math.max(0, Math.min(window.innerWidth - btnWidth, x));
+      y = Math.max(0, Math.min(window.innerHeight - btnHeight, y));
+
+      no.style.left = x + "px";
+      no.style.top = y + "px";
+    }
+
+    function sayYes() {
+
+ const song = document.getElementById("loveSong");
+      song.currentTime = 1.5;
+      song.volume = 0.9;
+
+      song.play().catch(err => {
+        console.log("Audio play blocked:", err);
+      });
+
+      const card = document.getElementById("card");
+      const bg = document.getElementById("bgPhotos");
+
+      card.innerHTML = `
+        <h1 class="cursive-bold">✨💅My Queen💅✨</h1>
+        <p>💅You’re My Girl💅</p>
+        <p>💖You’re My Home💖</p>
+        <p>✨You’re the Love I Was Waiting For✨</p>
+        <p>👑💖I Love You Jaanu Forever!💖👑</p>
+      `;
+
+ launchConfetti();
+
+      const images = [
+        { src: "P1.JPG", pos: "pos1" },
+        { src: "P2.JPG", pos: "pos2" },
+        { src: "P3.JPG", pos: "pos3" },
+        { src: "P4.JPG", pos: "pos4" },
+        { src: "P5.JPG", pos: "pos5" },
+        { src: "P6.JPG", pos: "pos6" }
+      ];
+
+      images.forEach((imgData, i) => {
+        const img = document.createElement("img");
+        img.src = imgData.src;
+        img.className = imgData.pos;
+        img.style.animationDelay = i * 0.4 + "s";
+        bg.appendChild(img);
+      });
+    }
+
+    /* Floating hearts */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💕";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      heart.style.fontSize = (16 + Math.random() * 24) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 300);
+/* 🎊 Confetti Effect */
+    function launchConfetti() {
+      const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#4dabf7", "#ffffff"];
+
+      for (let i = 0; i < 120; i++) {
+        const conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.animationDuration = (3 + Math.random() * 3) + "s";
+        conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(conf);
+
+        setTimeout(() => conf.remove(), 6000);
+      }
+    }
+
+
+  </script>
+
+</body>
+</html>
